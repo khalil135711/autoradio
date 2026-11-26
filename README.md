@@ -1,6 +1,11 @@
 # AutoRadio
 
-An Android app for a car radio (head unit), built with web technologies (Vite + Capacitor). The interface is in French.
+An Android app for a car radio (head unit), built with web technologies (Vite + Capacitor). The interface is in French!.
+
+<img width="1920" height="886" alt="Bildschirmfoto 2026-11-26 um 20 31 39" src="https://github.com/user-attachments/assets/4a205a1f-882e-44e3-a912-a332fb6a2d30" />
+
+<img width="1920" height="944" alt="Bildschirmfoto 2026-11-26 um 20 31 51" src="https://github.com/user-attachments/assets/1ef0b522-2f4b-47c2-8005-afcaab38eb84" />
+
 
 ## Features
 
