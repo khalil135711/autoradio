@@ -1,0 +1,6 @@
+{
+  "appId": "com.khalil.autoradio",
+  "appName": "AutoRadio",
+  "webDir": "dist",
+  "android": { "allowMixedContent": true }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AutoRadio</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <nav>
+    <button data-tab="home" class="active">🏠 Accueil</button>
+    <button data-tab="musique">🎵 Musique</button>
+    <button data-tab="nav">🧭 Navigation</button>
+    <button data-tab="obd">🔧 Diagnostic</button>
+    <button data-tab="cout">⛽ Coût trajet</button>
+    <button id="theme" aria-label="Mode nuit / clair">🌙</button>
+  </nav>
+
+  <section id="musique" class="tab">
+    <h2>Musique</h2>
+    <input type="file" id="mp3in" accept="audio/*,.mp3" multiple />
+    <audio id="player" controls></audio>
+    <ul id="playlist"></ul>
+  </section>
+
+  <section id="home" class="tab active">
+    <h2>AutoRadio</h2>
+    <div class="card speedcard"><span id="hSpeed">0</span><small>km/h</small></div>
+    <div class="card">
+      <div class="tripgrid">
+        <div><b id="tKm">0.0</b><small>km</small></div>
+        <div><b id="tCost">0.00</b><small>€ carburant</small></div>
+        <div><b id="tPerKm">0.00</b><small>€ / km</small></div>
+      </div>
+      <p id="tTotal"></p>
+      <div class="row"><button id="tStart">▶️ Démarrer le trajet</button><button id="tReset">↺ Remise à zéro</button></div>
+    </div>
+    <div id="status">
+      <div><span id="hObd">—</span><small>OBD</small></div>
+      <div><span id="hTrip">—</span><small>Dernier trajet</small></div>
+    </div>
+    <div id="hNow" class="card">🎵 Aucune musique en lecture</div>
+    <div id="tiles">
+      <button data-go="musique">🎵<br>Musique</button>
+      <button data-go="nav">🧭<br>Navigation</button>
+      <button data-go="obd">🔧<br>Diagnostic</button>
+      <button data-go="cout">⛽<br>Coût trajet</button>
+    </div>
+  </section>
+
+  <section id="nav" class="tab">
+    <div class="row">
+      <input id="dest" placeholder="Destination (adresse) ou touchez la carte" />
+      <button id="search">🔍</button>
+    </div>
+    <div id="mapwrap"><div id="map"></div><div id="mapSpeed">0 km/h</div></div>
+    <div class="row">
+      <button id="geo">📍 Ma position</button>
+      <button id="route">➡️ Itinéraire</button>
+      <button id="dl">⬇️ Carte hors ligne</button>
+    </div>
+    <p id="navInfo">Recherche du GPS…</p>
+  </section>
+
+  <section id="obd" class="tab">
+    <h2>Diagnostic OBD (Bluetooth)</h2>
+    <button id="obdConnect">Connecter l'adaptateur ELM327 (BLE)</button>
+    <button id="obdRead" disabled>Lire les codes défaut</button>
+    <button id="obdClear" disabled>Effacer les codes</button>
+    <pre id="obdOut">Non connecté.</pre>
+  </section>
+
+  <section id="cout" class="tab">
+    <h2>Coût d'un trajet</h2>
+    <p>La distance vient de l'itinéraire calculé dans l'onglet Navigation (ou saisissez-la).</p>
+    <label>Distance (km) <input id="dist" type="number" step="0.1" /></label>
+    <label>Consommation (L/100 km) <input id="conso" type="number" step="0.1" value="6.5" /></label>
+    <label>Prix du litre (€) <input id="prix" type="number" step="0.001" value="1.85" /></label>
+    <label>Péage autoroute (€) <input id="peage" type="number" step="0.01" value="0" /></label>
+    <button id="calc">Calculer</button>
+    <p id="res"></p>
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
